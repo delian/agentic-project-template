@@ -1,0 +1,74 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "context7": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "enabled": true
+    },
+    "codeguide-mcp": {
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "docker.io/delian/codeguide-mcp"
+      ],
+      "enabled": true
+    }
+  },
+  "commit_message": {
+    "prompt": "Gemeral commit prompt. No tags. Return only the commit prompt."
+  },
+  "indexing": {
+    "enabled": true,
+    "provider": "openai-compatible"
+  },
+  "provider": {
+    "jemmaai": {
+      "name": "jemma.ai-minmax",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://10.220.230.242:8000/v1"
+      },
+      "models": {
+        "/ai/models/MiniMax-M3/": {
+          "name": "/ai/models/MiniMax-M3/",
+          "reasoning": true
+        }
+      }
+    }
+  },
+  "permission": {
+    "bash": "allow",
+    "read": "allow",
+    "edit": "allow",
+    "glob": "allow",
+    "list": "allow",
+    "grep": "allow",
+    "external_directory": "allow",
+    "task": "allow",
+    "skill": "allow",
+    "lsp": "allow",
+    "todoread": "allow",
+    "todowrite": "allow",
+    "websearch": "allow",
+    "webfetch": "allow",
+    "doom_loop": "allow"
+  },
+  "experimental": {
+    "batch_tool": true,
+    "codebase_search": true
+  },
+  "share": "auto",
+  "remote_control": true,
+  "instructions": [
+    "AGENTS.md",
+    "docs/DEVSTANDARD.md"
+  ]
+}

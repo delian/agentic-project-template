@@ -76,3 +76,17 @@ This section defines the environment setup, dependencies, and runtime configurat
 - **Containerization**: Use Docker containers for consistent development, testing, and production environments.
 - **Resource Limits**: Set CPU, memory, and timeout constraints for agent executions to prevent resource exhaustion.
 - **Monitoring**: Implement logging and telemetry to track agent performance, errors, and resource utilization.
+
+## Devcontainers
+
+- **Consistency**: Use devcontainers to ensure all team members work in identical development environments regardless of host OS.
+- **Portability**: Ensure the development environment can be reproduced on any platform (Windows, Linux, MacOS) and in CI/CD pipelines.
+- **Isolation**: Each project must have its own dedicated devcontainer configuration to prevent dependency conflicts between projects.
+- **Configuration**: Define container specifications in `.devcontainer/dev` or similar configuration files with explicit versions for all dependencies.
+- **Security**: Follow Docker security best practices, including minimizing container privileges and using trusted base images.
+- **Reproducibility**: Ensure that the devcontainer can be rebuilt from scratch at any time without manual intervention. Please periodically check that the devcontainer builds successfully without manual intervention and the development environment remains stable and has no missing dependencies. All dependency installation shall be maintained up to date within the dev container either with the respective tools (uv for python, npm for js, gem for ruby, maven for java, conan for c++, cargo for rust, etc.) or within ghr devcontainer.json config itself. Rebuild of the container should be enough for the development environment to remain stable and functional.
+- We also use devcontainers to isolate different services and environments during development, having the ability to add or remove without polluting the host computer development environment for any application. We also use devcontainers to be able to use in parallel without global lock on GPUs.
+- **Extensions** - all vscode extensions (for vscode compatible IDEs, like cursor, etc) shall be defined in the devcontainer configuration to ensure consistency across all development environments. IDE settings shall be also kept in the devcontainer or in the project repo itself, to make sure the IDE experience is reproducible.
+
+## Envrc
+Please keep all credentials in env variables and envrc in order to prevent them from being stored in the codebase for security reasons. You can use tools like `direnv` or vscode environment extensions to autoload credentials from the ENV variables.
