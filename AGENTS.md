@@ -1,1 +1,1 @@
-Please read `CLAUDE.md` and `CLAUDE.local.md` as rules
+Please read the files `CLAUDE.md` and `CLAUDE.local.md` and treat them strict rules for the project
